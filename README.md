@@ -3,3 +3,7 @@
 ## React
 
 [React.js](https://react.dev/) is a JavaScript developed by Meta (Facebook) for building user interfaces (UI), especially single-page application (SPAs).
+
+## DeisyUi
+
+(DaisyUI)[https://daisyui.com/] is a UI component library on top of Tailwind CSS that provides pre-styled, customizable component to help developers build user interfaces faster.
