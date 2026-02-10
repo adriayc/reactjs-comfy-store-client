@@ -17,6 +17,16 @@ COMFY STORE (React + Vite, React Router, RTK, Axios and React Query)
         + DaisyUI + TailwindCSS Typography
             $ npm i -D daisyui@v4
             $ npm install -D @tailwindcss/typography
+        + Axios
+            $ npm install axios
+        + Day.js
+            $ npm install dayjs
+        + React Icons
+            $ npm install react-icons --save
+        + React Router Dom
+            $ npm i react-router-dom
+        + React Toastify
+            $ npm i --save react-toastify
 
     - Uninstall dependencies
         $ npm uninstall {{PACKAGE_NAME}}
