@@ -3,14 +3,33 @@ import { FaBarsStaggered } from 'react-icons/fa6';
 import { NavLink } from 'react-router-dom';
 // Components
 import NavLinks from './NavLinks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+const themes = {
+  winter: 'winter',
+  dracula: 'dracula',
+};
+
+const getThemeFromLocalStorage = () => {
+  return localStorage.getItem('theme') || themes.winter;
+};
 
 const Navbar = () => {
-  const [theme, setTheme] = useState(false);
+  const [theme, setTheme] = useState(getThemeFromLocalStorage());
 
   const handlerTheme = () => {
-    setTheme(!theme);
+    const { winter, dracula } = themes;
+    const newTheme = theme === 'winter' ? dracula : winter;
+
+    setTheme(newTheme);
   };
+
+  useEffect(() => {
+    // Add the data-theme attribute to the html tag
+    document.documentElement.setAttribute('data-theme', theme);
+    // Add the theme value to the local storage
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
   return (
     <nav className="bg-base-200">
