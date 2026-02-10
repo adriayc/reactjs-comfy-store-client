@@ -8,4 +8,7 @@ export default {
     extend: {},
   },
   plugins: [tailwindcssTypography, daisyui],
+  daisyui: {
+    themes: ['winter', 'dracula'],
+  },
 };
