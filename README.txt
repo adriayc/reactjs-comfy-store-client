@@ -14,6 +14,9 @@ COMFY STORE (React + Vite, React Router, RTK, Axios and React Query)
         + TailwindCSS
             $ npm install -D tailwindcss@3 postcss autoprefixer
             $ npx tailwindcss init
+        + DaisyUI + TailwindCSS Typography
+            $ npm i -D daisyui@v4
+            $ npm install -D @tailwindcss/typography
 
     - Uninstall dependencies
         $ npm uninstall {{PACKAGE_NAME}}
