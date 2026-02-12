@@ -1,5 +1,5 @@
 // Components
-import { Hero } from '../components';
+import { Hero, FeaturedProducts } from '../components';
 // Utils
 import { customFetch } from '../utils';
 
@@ -18,6 +18,8 @@ const Landing = () => {
     <>
       {/* HERO */}
       <Hero />
+      {/* FEATURED PRODUCTS */}
+      <FeaturedProducts />
     </>
   );
 };
