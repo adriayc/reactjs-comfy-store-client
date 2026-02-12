@@ -1,5 +1,16 @@
+// Components
+import ProductsGrid from './ProductsGrid';
+import ProductsList from './ProductsList';
+
 const ProductsContainer = () => {
-  return <div>ProductsContainer</div>;
+  return (
+    <>
+      {/* PRODUCTS LIST */}
+      <ProductsList />
+      {/* PRODUCTS GRID */}
+      <ProductsGrid />
+    </>
+  );
 };
 
 export default ProductsContainer;
