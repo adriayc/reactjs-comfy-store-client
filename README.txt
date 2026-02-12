@@ -30,3 +30,7 @@ COMFY STORE (React + Vite, React Router, RTK, Axios and React Query)
 
     - Uninstall dependencies
         $ npm uninstall {{PACKAGE_NAME}}
+
+* Back-End
+    - API Documentation: https://documenter.getpostman.com/view/18152321/2s9Xy5KpTi#ac5756ba-a31f-48f6-9f22-4b7f534599e4
+    - Base URL: https://strapi-store-server.onrender.com/api
