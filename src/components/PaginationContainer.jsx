@@ -1,15 +1,24 @@
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData, useLocation, useNavigate } from 'react-router-dom';
 
 const PaginationContainer = () => {
   const { meta } = useLoaderData();
   const { pageCount, page } = meta.pagination;
+  const { search, pathname } = useLocation();
+  const navigate = useNavigate();
 
   const pages = Array.from({ length: pageCount }, (_, index) => {
     return index + 1;
   });
 
   const handlePageChange = (pageNumber) => {
-    console.log(pageNumber);
+    // console.log(search);
+    // console.log(pathname);
+    // console.log(pageNumber);
+    // Set the page parameter in the URL
+    const searchParams = new URLSearchParams(search);
+    searchParams.set('page', pageNumber);
+
+    navigate(`${pathname}?${searchParams.toString()}`);
   };
 
   if (pageCount < 2) return null;
@@ -20,7 +29,9 @@ const PaginationContainer = () => {
         <button
           className="join-item btn btn-xs sm:btn-md"
           onClick={() => {
-            handlePageChange('prev');
+            let prevPage = page - 1;
+            if (prevPage < 1) prevPage = pageCount;
+            handlePageChange(prevPage);
           }}
         >
           Prev
@@ -39,7 +50,9 @@ const PaginationContainer = () => {
         <button
           className="join-item btn btn-xs sm:btn-md"
           onClick={() => {
-            handlePageChange('next');
+            let nextPage = page + 1;
+            if (nextPage > pageCount) nextPage = 1;
+            handlePageChange(nextPage);
           }}
         >
           Next
