@@ -35,9 +35,34 @@ const cartSlice = createSlice({
       // Toastify
       toast.success('Item added to cart');
     },
-    editItem: (state, action) => {},
-    removeItem: (state, action) => {},
-    clearCart: (state) => {},
+    editItem: (state, action) => {
+      const { cartID, amount } = action.payload;
+
+      const item = state.cartItems.find((i) => i.cartID === cartID);
+      state.numItemsInCart += amount - item.amount;
+      state.cartTotal += item.price * (amount - item.amount);
+      item.amount = amount;
+      // Calculate total
+      cartSlice.caseReducers.calculateTotal(state);
+      // Toastify
+      toast.success('Cart updated');
+    },
+    removeItem: (state, action) => {
+      const { cartID } = action.payload;
+
+      const product = state.cartItems.find((i) => i.cartID);
+      state.cartItems = state.cartItems.filter((i) => i.cartID !== cartID);
+      state.numItemsInCart -= product.amount;
+      state.cartTotal -= product.price * product.amount;
+      // Calculate total
+      cartSlice.caseReducers.calculateTotal(state);
+      // Toastify
+      toast.error('Item removed from cart');
+    },
+    clearCart: (state) => {
+      localStorage.setItem('cart', JSON.stringify(defaultState));
+      return defaultState;
+    },
     calculateTotal: (state) => {
       state.tax = 0.1 * state.cartTotal;
       state.orderTotal = state.cartTotal + state.shipping + state.tax;
