@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link, useLoaderData } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 // Utils
 import { customFetch, formatPrice, generateAmountOption } from '../utils';
+// RTK
+import { addItem } from '../features/cart/cartSlice';
 
 // Loader
 export const loader = async ({ params }) => {
@@ -19,8 +22,25 @@ const SingleProduct = () => {
   const [productColor, setProductColor] = useState(colors[0]);
   const [amount, setAmount] = useState(1);
 
+  const dispatch = useDispatch();
+
   const handleAmount = (e) => {
     setAmount(parseInt(e.target.value));
+  };
+
+  const cartProduct = {
+    cartID: product.id + productColor,
+    productID: product.id,
+    title,
+    image,
+    price,
+    company,
+    productColor,
+    amount,
+  };
+
+  const addToCart = () => {
+    dispatch(addItem({ product: cartProduct }));
   };
 
   return (
@@ -92,7 +112,7 @@ const SingleProduct = () => {
             <button
               type="submit"
               className="btn btn-secondary btn-md"
-              onClick={() => console.log('add to bag')}
+              onClick={addToCart}
             >
               Add to bag
             </button>
