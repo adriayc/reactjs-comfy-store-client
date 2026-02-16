@@ -3,8 +3,7 @@ import { CartItemsList, CartTotals, SectionTitle } from '../components';
 import { Link } from 'react-router-dom';
 
 const Cart = () => {
-  // Temp
-  const user = null;
+  const user = useSelector((state) => state.userState.user);
   const numItemsInCard = useSelector((state) => state.cartState.numItemsInCard);
 
   if (numItemsInCard === 0) {

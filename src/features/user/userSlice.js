@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { toast } from 'react-toastify';
 
 const themes = {
   winter: 'winter',
@@ -14,7 +15,7 @@ const getThemeFromLocalStorage = () => {
 };
 
 const initialState = {
-  user: { username: 'codding addict' },
+  user: { username: 'Adriano Ayala' },
   theme: getThemeFromLocalStorage(),
 };
 
@@ -26,7 +27,11 @@ const userSlice = createSlice({
       console.log('login');
     },
     logoutUser: (state) => {
-      console.log('logout');
+      state.user = null;
+      // Remove user to the local storage
+      localStorage.removeItem('user');
+      // Toastify
+      toast.success('Logged out successfully');
     },
     toggleTheme: (state) => {
       const { winter, dracula } = themes;
