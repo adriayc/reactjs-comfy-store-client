@@ -48,6 +48,7 @@ const cartSlice = createSlice({
       toast.success('Cart updated');
     },
     removeItem: (state, action) => {
+      console.log(action.payload);
       const { cartID } = action.payload;
 
       const product = state.cartItems.find((i) => i.cartID);
