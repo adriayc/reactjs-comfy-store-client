@@ -1,38 +1,20 @@
 import { BsCart3, BsMoonFill, BsSunFill } from 'react-icons/bs';
 import { FaBarsStaggered } from 'react-icons/fa6';
 import { NavLink } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+// RTK
+import { toggleTheme } from '../features/user/userSlice';
 // Components
 import NavLinks from './NavLinks';
-import { useEffect, useState } from 'react';
-
-const themes = {
-  winter: 'winter',
-  dracula: 'dracula',
-};
-
-const getThemeFromLocalStorage = () => {
-  return localStorage.getItem('theme') || themes.winter;
-};
 
 const Navbar = () => {
-  const [theme, setTheme] = useState(getThemeFromLocalStorage());
+  const dispatch = useDispatch();
 
   const numItemsInCart = useSelector((state) => state.cartState.numItemsInCart);
 
   const handlerTheme = () => {
-    const { winter, dracula } = themes;
-    const newTheme = theme === 'winter' ? dracula : winter;
-
-    setTheme(newTheme);
+    dispatch(toggleTheme());
   };
-
-  useEffect(() => {
-    // Add the data-theme attribute to the html tag
-    document.documentElement.setAttribute('data-theme', theme);
-    // Add the theme value to the local storage
-    localStorage.setItem('theme', theme);
-  }, [theme]);
 
   return (
     <nav className="bg-base-200">

@@ -1,8 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+const themes = {
+  winter: 'winter',
+  dracula: 'dracula',
+};
+
+const getThemeFromLocalStorage = () => {
+  const theme = localStorage.getItem('theme') || themes.winter;
+  // Add the data-theme attribute to the html tag
+  document.documentElement.setAttribute('data-theme', theme);
+
+  return theme;
+};
+
 const initialState = {
   user: { username: 'codding addict' },
-  theme: 'dracula',
+  theme: getThemeFromLocalStorage(),
 };
 
 const userSlice = createSlice({
@@ -16,7 +29,12 @@ const userSlice = createSlice({
       console.log('logout');
     },
     toggleTheme: (state) => {
-      console.log('toggle theme');
+      const { winter, dracula } = themes;
+      state.theme = state.theme === dracula ? winter : dracula;
+      // Add the data-theme attribute to the html tag
+      document.documentElement.setAttribute('data-theme', state.theme);
+      // Add the theme value to the local storage
+      localStorage.setItem('theme', state.theme);
     },
   },
 });
