@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 // RTK
 import { clearCart } from '../features/cart/cartSlice';
 import { logoutUser } from '../features/user/userSlice';
@@ -8,6 +9,8 @@ const Header = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.userState.user);
+  // Query client
+  const queryClient = useQueryClient();
 
   const handleLogout = () => {
     navigate('/');
@@ -15,6 +18,8 @@ const Header = () => {
     dispatch(clearCart());
     // Logout user
     dispatch(logoutUser());
+    // Remove all queries
+    queryClient.removeQueries();
   };
 
   return (

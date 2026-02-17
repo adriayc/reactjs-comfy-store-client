@@ -10,7 +10,7 @@ import { toast } from 'react-toastify';
 
 // Action
 export const action =
-  (store) =>
+  (store, queryClient) =>
   async ({ request }) => {
     const formData = await request.formData();
     const { name, address } = Object.fromEntries(formData);
@@ -37,6 +37,9 @@ export const action =
           },
         },
       );
+      // Remove orders queries
+      queryClient.removeQueries(['orders']);
+      // Dispatch RTK
       store.dispatch(clearCart());
       // Toastify
       toast.success('order placed successfully');
