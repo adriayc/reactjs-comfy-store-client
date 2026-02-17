@@ -3,9 +3,12 @@ import { Form, Link } from 'react-router-dom';
 import { FormInput, SubmitBtn } from '../components';
 
 // Action
-export const action = async () => {
-  return null;
-};
+export const action =
+  (store) =>
+  async ({ request }) => {
+    console.log(store);
+    return null;
+  };
 
 const Login = () => {
   return (
