@@ -7,11 +7,13 @@ import { customFetch, formatPrice, generateAmountOption } from '../utils';
 import { addItem } from '../features/cart/cartSlice';
 
 // Loader
-export const loader = async ({ params }) => {
-  const response = await customFetch(`/products/${params.id}`);
+export const loader =
+  (queryClient) =>
+  async ({ params }) => {
+    const response = await customFetch(`/products/${params.id}`);
 
-  return { product: response.data.data };
-};
+    return { product: response.data.data };
+  };
 
 const SingleProduct = () => {
   const { product } = useLoaderData();

@@ -6,7 +6,7 @@ import { customFetch } from '../utils';
 const url = '/products?featured=true';
 
 // Loader;
-export const loader = async () => {
+export const loader = (queryClient) => async () => {
   const response = await customFetch(url);
   const products = response.data.data;
 

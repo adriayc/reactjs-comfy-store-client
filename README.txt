@@ -29,6 +29,9 @@ COMFY STORE (React + Vite, React Router, RTK, Axios and React Query)
             $ npm i --save react-toastify
         + Redux Toolkit
             $ npm install @reduxjs/toolkit react-redux
+        + React Query
+            $ npm i @tanstack/react-query
+            $ npm i @tanstack/react-query-devtools
 
     - Uninstall dependencies
         $ npm uninstall {{PACKAGE_NAME}}
