@@ -1,10 +1,30 @@
-import { Form, Link } from 'react-router-dom';
+import { Form, Link, redirect } from 'react-router-dom';
+import { toast } from 'react-toastify';
+// Utils
+import { customFetch } from '../utils';
 // Components
 import { FormInput, SubmitBtn } from '../components';
 
 // Action
-export const action = async () => {
-  return null;
+export const action = async ({ request }) => {
+  const formData = await request.formData();
+  const data = Object.fromEntries(formData);
+
+  try {
+    const response = await customFetch.post('/auth/local/register', data);
+    // Toastify
+    toast.success('account created successfully');
+
+    return redirect('/login');
+  } catch (error) {
+    const errorMessage =
+      error.response?.data?.error?.message ||
+      'please double check your credentials';
+    // Toastify
+    toast.error(errorMessage);
+
+    return null;
+  }
 };
 
 const Register = () => {
@@ -15,9 +35,24 @@ const Register = () => {
         className="card w-96 p-8 bg-base-100 shadow-lg flex flex-col gap-y-4"
       >
         <h4 className="text-center text-3xl font-bold">Register</h4>
-        <FormInput type="text" label="password" name="username" />
-        <FormInput type="text" label="email" name="email" />
-        <FormInput type="text" label="password" name="password" />
+        <FormInput
+          type="text"
+          label="password"
+          name="username"
+          // defaultValue="adriano ayala"
+        />
+        <FormInput
+          type="text"
+          label="email"
+          name="email"
+          // defaultValue="adriano@mail.com"
+        />
+        <FormInput
+          type="text"
+          label="password"
+          name="password"
+          // defaultValue="adriano123"
+        />
         <div className="mt-4">
           <SubmitBtn text="register" />
         </div>
