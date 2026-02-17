@@ -6,11 +6,21 @@ import { customFetch, formatPrice, generateAmountOption } from '../utils';
 // RTK
 import { addItem } from '../features/cart/cartSlice';
 
+// Queries
+const singleProductQuery = (id) => {
+  return {
+    queryKey: ['singleProduct', id],
+    queryFn: () => customFetch(`/products/${id}`),
+  };
+};
+
 // Loader
 export const loader =
   (queryClient) =>
   async ({ params }) => {
-    const response = await customFetch(`/products/${params.id}`);
+    const response = await queryClient.ensureQueryData(
+      singleProductQuery(params.id),
+    );
 
     return { product: response.data.data };
   };
