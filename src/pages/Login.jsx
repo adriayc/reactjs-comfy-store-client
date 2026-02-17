@@ -1,13 +1,36 @@
-import { Form, Link } from 'react-router-dom';
+import { Form, Link, redirect } from 'react-router-dom';
+import { toast } from 'react-toastify';
+// Utils
+import { customFetch } from '../utils';
 // Components
 import { FormInput, SubmitBtn } from '../components';
+// RTK
+import { loginUser } from '../features/user/userSlice';
 
 // Action
 export const action =
   (store) =>
   async ({ request }) => {
-    console.log(store);
-    return null;
+    const formData = await request.formData();
+    const data = Object.fromEntries(formData);
+
+    try {
+      const response = await customFetch.post('/auth/local', data);
+      // Dispatch
+      store.dispatch(loginUser(response.data));
+      // Toastify
+      toast.success('logged in successfully');
+
+      return redirect('/');
+    } catch (error) {
+      const errorMessage =
+        error.response.data.error.message ||
+        'please double check your credentials';
+      // Toastify
+      toast.error(errorMessage);
+
+      return null;
+    }
   };
 
 const Login = () => {
