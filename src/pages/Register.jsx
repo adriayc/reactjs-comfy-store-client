@@ -2,6 +2,11 @@ import { Form, Link } from 'react-router-dom';
 // Components
 import { FormInput, SubmitBtn } from '../components';
 
+// Action
+export const action = async () => {
+  return null;
+};
+
 const Register = () => {
   return (
     <section className="h-screen grid place-items-center">
