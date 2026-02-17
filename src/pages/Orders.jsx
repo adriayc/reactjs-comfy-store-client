@@ -3,7 +3,12 @@ import { toast } from 'react-toastify';
 // Utils
 import { customFetch } from '../utils';
 // Components
-import { OrdersList, PaginationContainer, SectionTitle } from '../components';
+import {
+  ComplexPaginationContainer,
+  OrdersList,
+  // PaginationContainer,
+  SectionTitle,
+} from '../components';
 
 // Loader
 export const loader =
@@ -52,7 +57,8 @@ const Orders = () => {
       {/* ORDERS LIST */}
       <OrdersList />
       {/* PAGINATION CONTAINER */}
-      <PaginationContainer />
+      {/* <PaginationContainer /> */}
+      <ComplexPaginationContainer />
     </>
   );
 };
