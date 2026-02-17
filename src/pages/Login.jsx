@@ -17,6 +17,7 @@ export const action =
 
     try {
       const response = await customFetch.post('/auth/local', data);
+      console.log(response);
       // Dispatch
       store.dispatch(loginUser(response.data));
       // Toastify
@@ -44,6 +45,7 @@ const Login = () => {
         identifier: 'test@test.com',
         password: 'secret',
       });
+      console.log(response);
       dispatch(loginUser(response.data));
       // Toastify
       toast.success('welcome guest user');
