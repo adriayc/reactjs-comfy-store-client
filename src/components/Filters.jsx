@@ -29,7 +29,7 @@ const Filters = () => {
       />
       {/* COMPANIES */}
       <FormSelect
-        label="select companies"
+        label="select company"
         name="company"
         list={meta.companies}
         size="select-sm"
