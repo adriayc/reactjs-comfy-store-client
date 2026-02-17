@@ -1,7 +1,9 @@
-import { redirect } from 'react-router-dom';
+import { redirect, useLoaderData } from 'react-router-dom';
 import { toast } from 'react-toastify';
 // Utils
 import { customFetch } from '../utils';
+// Components
+import { OrdersList, PaginationContainer, SectionTitle } from '../components';
 
 // Loader
 export const loader =
@@ -38,7 +40,21 @@ export const loader =
   };
 
 const Orders = () => {
-  return <h1 className="text-4xl">Orders</h1>;
+  const { meta } = useLoaderData();
+
+  if (meta.pagination.total < 1) {
+    return <SectionTitle text="please make an order" />;
+  }
+
+  return (
+    <>
+      <SectionTitle text="Your orders" />
+      {/* ORDERS LIST */}
+      <OrdersList />
+      {/* PAGINATION CONTAINER */}
+      <PaginationContainer />
+    </>
+  );
 };
 
 export default Orders;
